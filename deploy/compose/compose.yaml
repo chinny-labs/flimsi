@@ -1,0 +1,33 @@
+# Flimsi with Docker Compose. Quickstart:
+#   openssl rand -base64 32 > flimsi_key.txt
+#   docker compose up -d
+#   docker compose logs flimsi | grep setup_token
+#   open https://<your host>/setup
+# To build from a checkout of the repo instead: docker build -t ghcr.io/chinny-labs/flimsi:0 ../..
+services:
+  flimsi:
+    image: ghcr.io/chinny-labs/flimsi:0
+    restart: unless-stopped
+    ports: ["8080:8080"]            # or put it behind Caddy/Traefik for TLS
+    environment:
+      FLIMSI_SECRET_KEY_FILE: /run/secrets/flimsi_key
+      FLIMSI_BASE_URL: https://flimsi.example.com
+      TZ: UTC
+      # Maximum upload/bundle size in MiB (1-200).
+      # FLIMSI_MAX_BUNDLE_MB: "25"
+      # AI tools (MCP) at /mcp, using API tokens. See docs/operations/mcp.md.
+      # FLIMSI_MCP_ENABLED: "true"
+      # Plain-HTTP testing only (no TLS proxy in front). Remove for real use.
+      # FLIMSI_INSECURE_COOKIES: "true"
+    volumes:
+      # A named volume is created owned by the image's nonroot user (65532).
+      # To use a host folder instead (./data:/data), first: sudo chown 65532:65532 data
+      - flimsi-data:/data
+    secrets: [flimsi_key]
+
+volumes:
+  flimsi-data:
+
+secrets:
+  flimsi_key:
+    file: ./flimsi_key.txt       # openssl rand -base64 32 > flimsi_key.txt

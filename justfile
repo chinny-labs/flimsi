@@ -33,3 +33,7 @@ image tag="flimsi:dev":
 # Snapshot the local SQLite database.
 backup:
     FLIMSI_DATABASE_URL=sqlite://./data/flimsi.db go run ./cmd/flimsi backup
+
+# Build the website (landing page plus docs/) into site/_site and check its links.
+site:
+    cd site && npm ci && node build.mjs && node check-links.mjs

@@ -5,3 +5,5 @@
 *.db
 *.db-wal
 *.db-shm
+/site/_site/
+/site/node_modules/

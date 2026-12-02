@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- App Background -->
+  <rect width="1440" height="900" fill="#f6f7f9"/>
+
+  <!-- Left Dark Sidebar -->
+  <rect width="280" height="900" fill="#0f172a"/>
+  <rect x="279" y="0" width="1" height="900" fill="#1e293b"/>
+
+  <!-- Brand -->
+  <rect x="24" y="28" width="34" height="34" rx="8" fill="url(#mark)"/>
+  <text x="41" y="51" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">F</text>
+  <text x="72" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="#ffffff">Flimsi</text>
+
+  <!-- Sidebar Nav: Workspace -->
+  <text x="26" y="106" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="600" fill="#94a3b8" letter-spacing="1.2">WORKSPACE</text>
+  <rect x="16" y="120" width="248" height="40" rx="8" fill="#1d4ed8"/>
+  <text x="30" y="146" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#ffffff">All documents</text>
+  <text x="30" y="188" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="500" fill="#e2e8f0">Private only</text>
+  <text x="30" y="226" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="500" fill="#e2e8f0">Public only</text>
+  <text x="30" y="264" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="500" fill="#93c5fd">+ Publish brief</text>
+
+  <!-- Sidebar Nav: Folders -->
+  <text x="26" y="322" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="600" fill="#94a3b8" letter-spacing="1.2">FOLDERS</text>
+  <text x="30" y="358" font-family="system-ui, -apple-system, sans-serif" font-size="15" fill="#e2e8f0">Architecture</text>
+  <text x="248" y="358" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#94a3b8" text-anchor="end">4</text>
+  <text x="30" y="396" font-family="system-ui, -apple-system, sans-serif" font-size="15" fill="#e2e8f0">Quarterly Briefs</text>
+  <text x="248" y="396" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#94a3b8" text-anchor="end">7</text>
+  <text x="30" y="434" font-family="system-ui, -apple-system, sans-serif" font-size="15" fill="#e2e8f0">Runbooks</text>
+  <text x="248" y="434" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#94a3b8" text-anchor="end">5</text>
+  <text x="30" y="472" font-family="system-ui, -apple-system, sans-serif" font-size="15" fill="#94a3b8">Unfiled</text>
+  <rect x="24" y="494" width="190" height="36" rx="6" fill="#1e293b" stroke="#334155"/>
+  <text x="36" y="517" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#94a3b8">New folder...</text>
+  <rect x="222" y="494" width="36" height="36" rx="6" fill="#1e293b" stroke="#334155"/>
+  <text x="240" y="518" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#e2e8f0" text-anchor="middle">+</text>
+
+  <!-- Sidebar Footer -->
+  <line x1="24" y1="816" x2="256" y2="816" stroke="#1e293b"/>
+  <text x="26" y="844" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#94a3b8">Flimsi v0.2.0</text>
+  <text x="26" y="868" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#e2e8f0">Tokens &amp; Users &#183; Sign out (alex)</text>
+
+  <!-- Topbar -->
+  <rect x="280" y="0" width="1160" height="76" fill="#ffffff"/>
+  <line x1="280" y1="76" x2="1440" y2="76" stroke="#dde2ea"/>
+  <rect x="320" y="18" width="440" height="40" rx="8" fill="#ffffff" stroke="#c5cedb"/>
+  <text x="336" y="43" font-family="system-ui, -apple-system, sans-serif" font-size="15" fill="#64748b">Search titles, summaries, and contents...</text>
+  <rect x="772" y="18" width="88" height="40" rx="8" fill="#ffffff" stroke="#c5cedb"/>
+  <text x="816" y="43" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#111827" text-anchor="middle">Search</text>
+  <rect x="1238" y="18" width="162" height="40" rx="8" fill="#2563eb"/>
+  <text x="1319" y="43" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">+ Publish brief</text>
+
+  <!-- Workspace Content Header -->
+  <text x="320" y="132" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="800" fill="#111827">All documents</text>
+  <text x="1400" y="132" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#526075" text-anchor="end">4 document(s)</text>
+
+  <!-- Card 1 -->
+  <g filter="url(#cardShadow)">
+    <rect x="320" y="162" width="1080" height="142" rx="12" fill="#ffffff" stroke="#dde2ea"/>
+  </g>
+  <text x="348" y="200" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#2563eb">Q4 Capacity &amp; Cost Review</text>
+  <text x="348" y="228" font-family="system-ui, -apple-system, sans-serif" font-size="15" fill="#526075">Six-page multi-chart HTML brief comparing storage tiers and compute headroom.</text>
+  <text x="348" y="268" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#526075">/d/q4-capacity-review   rev 3   folder: Quarterly Briefs   2026-12-01</text>
+  <rect x="1118" y="180" width="74" height="26" rx="13" fill="#eff6ff"/>
+  <text x="1155" y="197" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">PINNED</text>
+  <rect x="1202" y="180" width="64" height="26" rx="13" fill="#eef1f5" stroke="#dde2ea"/>
+  <text x="1234" y="197" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#526075" text-anchor="middle">HTML</text>
+  <rect x="1276" y="180" width="94" height="26" rx="13" fill="#fef3c7"/>
+  <text x="1323" y="197" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">PRIVATE</text>
+
+  <!-- Card 2 -->
+  <g filter="url(#cardShadow)">
+    <rect x="320" y="324" width="1080" height="142" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  </g>
+  <text x="348" y="362" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#2563eb">Zero-Downtime Backup Runbook</text>
+  <text x="348" y="390" font-family="system-ui, -apple-system, sans-serif" font-size="15" fill="#526075">Markdown checklist for online SQLite snapshots, restore verification, and alerts.</text>
+  <text x="348" y="430" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#526075">/d/backup-runbook   rev 5   folder: Runbooks   2026-11-28</text>
+  <rect x="1174" y="342" width="92" height="26" rx="13" fill="#eef1f5" stroke="#dde2ea"/>
+  <text x="1220" y="359" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#526075" text-anchor="middle">MARKDOWN</text>
+  <rect x="1276" y="342" width="94" height="26" rx="13" fill="#d1fae5"/>
+  <text x="1323" y="359" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#065f46" text-anchor="middle">PUBLIC</text>
+
+  <!-- Card 3 -->
+  <g filter="url(#cardShadow)">
+    <rect x="320" y="486" width="1080" height="142" rx="12" fill="#ffffff" stroke="#dde2ea"/>
+  </g>
+  <text x="348" y="524" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#2563eb">Gateway &amp; TLS Migration Notes</text>
+  <text x="348" y="552" font-family="system-ui, -apple-system, sans-serif" font-size="15" fill="#526075">Design bundle with architecture diagrams, cutover steps, and rollback criteria.</text>
+  <text x="348" y="592" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#526075">/d/gateway-tls-migration   rev 2   folder: Architecture   2026-11-22</text>
+  <rect x="1202" y="504" width="64" height="26" rx="13" fill="#eef1f5" stroke="#dde2ea"/>
+  <text x="1234" y="521" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#526075" text-anchor="middle">HTML</text>
+  <rect x="1276" y="504" width="94" height="26" rx="13" fill="#fef3c7"/>
+  <text x="1323" y="521" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">PRIVATE</text>
+
+  <!-- Card 4 -->
+  <g filter="url(#cardShadow)">
+    <rect x="320" y="648" width="1080" height="142" rx="12" fill="#ffffff" stroke="#dde2ea"/>
+  </g>
+  <text x="348" y="686" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#2563eb">API Onboarding Guide</text>
+  <text x="348" y="714" font-family="system-ui, -apple-system, sans-serif" font-size="15" fill="#526075">External partner summary shared anonymously with download link.</text>
+  <text x="348" y="754" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#526075">/d/api-onboarding   rev 1   folder: Architecture   2026-11-18</text>
+  <rect x="1174" y="666" width="92" height="26" rx="13" fill="#eef1f5" stroke="#dde2ea"/>
+  <text x="1220" y="683" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#526075" text-anchor="middle">MARKDOWN</text>
+  <rect x="1276" y="666" width="94" height="26" rx="13" fill="#d1fae5"/>
+  <text x="1323" y="683" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#065f46" text-anchor="middle">PUBLIC</text>
+</svg>
