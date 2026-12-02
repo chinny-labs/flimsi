@@ -1,0 +1,11 @@
+{
+  "name": "flimsi-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs && node check-links.mjs"
+  },
+  "devDependencies": {
+    "marked": "18.1.0"
+  }
+}

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760">
+  <rect width="1200" height="760" rx="16" fill="#0b101b"/>
+  <!-- Window dots -->
+  <circle cx="28" cy="24" r="6" fill="#334155"/>
+  <circle cx="48" cy="24" r="6" fill="#334155"/>
+  <circle cx="68" cy="24" r="6" fill="#334155"/>
+  <line x1="0" y1="48" x2="1200" y2="48" stroke="#1e293b"/>
+
+  <!-- CLI Publish Block -->
+  <text x="40" y="96" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#60a5fa"># Publish an HTML bundle folder from your terminal or CI</text>
+  <text x="40" y="132" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#e2e8f0">$ flimsi publish ./q4-report \</text>
+  <text x="64" y="162" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#cbd5e1">--url https://flimsi.example.com \</text>
+  <text x="64" y="192" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#cbd5e1">--folder quarterly-briefs \</text>
+  <text x="64" y="222" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#cbd5e1">--slug q4-report --visibility private</text>
+  <text x="40" y="264" font-family="ui-monospace, Menlo, monospace" font-size="16" fill="#34d399">published https://flimsi.example.com/d/q4-report (rev 1, private)</text>
+
+  <line x1="40" y1="304" x2="1160" y2="304" stroke="#1e293b"/>
+
+  <!-- MCP Tooling Block -->
+  <text x="40" y="348" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#60a5fa"># Or connect Claude / AI tools over /mcp (FLIMSI_MCP_ENABLED=true)</text>
+  <text x="40" y="384" font-family="ui-monospace, Menlo, monospace" font-size="16" fill="#e2e8f0">$ claude mcp add --transport http flimsi https://flimsi.example.com/mcp \</text>
+  <text x="64" y="414" font-family="ui-monospace, Menlo, monospace" font-size="16" fill="#cbd5e1">--header "Authorization: Bearer flm_..."</text>
+
+  <!-- Two Scope Cards -->
+  <rect x="40" y="456" width="540" height="256" rx="12" fill="#121a2b" stroke="#232f46"/>
+  <rect x="64" y="482" width="96" height="26" rx="13" fill="#172554"/>
+  <text x="112" y="499" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#60a5fa" text-anchor="middle">READ SCOPE</text>
+  <text x="64" y="544" font-family="ui-monospace, Menlo, monospace" font-size="16" fill="#e2e8f0">list_folders</text>
+  <text x="64" y="580" font-family="ui-monospace, Menlo, monospace" font-size="16" fill="#e2e8f0">list_docs</text>
+  <text x="64" y="616" font-family="ui-monospace, Menlo, monospace" font-size="16" fill="#e2e8f0">search_docs</text>
+  <text x="64" y="652" font-family="ui-monospace, Menlo, monospace" font-size="16" fill="#e2e8f0">get_doc</text>
+  <text x="64" y="688" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#94a3b8">Write tools stay hidden and uncallable for read-only tokens.</text>
+
+  <rect x="620" y="456" width="540" height="256" rx="12" fill="#121a2b" stroke="#232f46"/>
+  <rect x="644" y="482" width="108" height="26" rx="13" fill="#0b3326"/>
+  <text x="698" y="499" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#34d399" text-anchor="middle">WRITE SCOPE</text>
+  <text x="644" y="544" font-family="ui-monospace, Menlo, monospace" font-size="16" fill="#e2e8f0">create_folder</text>
+  <text x="644" y="580" font-family="ui-monospace, Menlo, monospace" font-size="16" fill="#e2e8f0">publish_doc</text>
+  <text x="644" y="616" font-family="ui-monospace, Menlo, monospace" font-size="16" fill="#e2e8f0">set_visibility</text>
+  <text x="644" y="652" font-family="ui-monospace, Menlo, monospace" font-size="16" fill="#e2e8f0">delete_doc</text>
+  <text x="644" y="688" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#94a3b8">Supports single Markdown/HTML or multi-file asset maps.</text>
+</svg>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flimsi · a self-hosted workspace for Markdown and HTML briefs</title>
+<meta name="description" content="Flimsi is a self-hosted workspace for publishing, organizing, and sharing Markdown and multi-file HTML briefs with private or public visibility. One container, SQLite with FTS5, AGPL-3.0.">
+<meta property="og:title" content="Flimsi">
+<meta property="og:description" content="Publish, organize, and share Markdown and multi-file HTML briefs from one self-hosted container.">
+<meta property="og:image" content="screenshots/workspace.svg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html"><img src="icon.svg" alt="" width="32" height="32">flimsi</a>
+  <nav aria-label="Site"><a href="#features">Features</a><a href="docs/index.html">Docs</a><a href="https://github.com/chinny-labs/flimsi">GitHub</a></nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Self-hosted · AGPL-3.0</span>
+      <h1>Markdown and HTML briefs, <em>kept under one roof.</em></h1>
+      <p class="lede">Flimsi is a lightweight workspace for publishing, organizing, and sharing standalone Markdown notes and multi-file HTML reports — without deploying separate static sites or emailing zip files.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#install">Install in 60 seconds</a>
+        <a class="btn btn-outline" href="docs/index.html">Read the docs</a>
+      </div>
+      <ul class="facts">
+        <li>One container</li><li>SQLite + FTS5</li><li>Private by default</li><li>CLI, REST API &amp; MCP</li>
+      </ul>
+    </div>
+    <div class="stage">
+      <div class="browser">
+        <img src="screenshots/workspace.svg" width="1440" height="900" alt="Flimsi workspace showing folders on the left, full-text search at the top, and Markdown and HTML documents with Private and Public visibility badges">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="features">
+  <div class="wrap">
+    <div class="head">
+      <h2>Built for reports you write — and reports your tools generate</h2>
+      <p>Drop in a folder of HTML, CSS, and SVGs or a single Markdown memo. Organize revisions in folders and decide document-by-document what stays private.</p>
+    </div>
+    <ul class="features">
+      <li><span class="dot t-accent" aria-hidden="true">MD</span><h3>Markdown &amp; HTML bundles</h3><p>Upload <code>.md</code>, <code>.html</code>, or <code>.zip</code> bundles (or paste straight into the browser) with full revision history.</p></li>
+      <li><span class="dot t-emerald" aria-hidden="true">⇄</span><h3>Private or public per brief</h3><p>Every brief defaults to <code>private</code> (login required). Flip to <code>public</code> for a clean anonymous reader URL with zero sidebar leaks.</p></li>
+      <li><span class="dot t-danger" aria-hidden="true">🛡</span><h3>Cookie-isolated HTML</h3><p>HTML briefs render inside <code>sandbox="allow-scripts"</code> iframes on short-lived HMAC render tickets — relative CSS and scripts never see session cookies.</p></li>
+      <li><span class="dot t-indigo" aria-hidden="true">⌕</span><h3>Full-text search &amp; folders</h3><p>SQLite FTS5 indexes slugs, titles, summaries, and extracted Markdown or HTML body text across every folder.</p></li>
+      <li><span class="dot t-amber" aria-hidden="true">>_</span><h3>One-command CLI</h3><p>Run <code>flimsi publish ./report-dir</code> to zip and publish a folder with automatic entrypoint detection from terminal or CI.</p></li>
+      <li><span class="dot t-accent" aria-hidden="true">AI</span><h3>REST API &amp; MCP server</h3><p>Mint scoped <code>read</code> or <code>write</code> Bearer tokens for scripts or turn on <code>/mcp</code> so assistants like Claude can publish directly.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap showcase">
+    <div class="head">
+      <h2>How it works</h2>
+      <p>A calm workspace for managing briefs, a clean reader when you share one, and automation-ready endpoints underneath.</p>
+    </div>
+
+    <div class="show wide">
+      <div class="text">
+        <h3>One workspace, folders, and revisions</h3>
+        <p>Keep drafts, runbooks, architecture memos, and visual reports organized by folder. Every publish to the same slug adds a numbered revision while keeping the permalink stable.</p>
+        <p><a href="docs/operations/publishing.html">Publishing and bundle detection →</a></p>
+      </div>
+      <div class="browser"><img src="screenshots/workspace.svg" width="1440" height="900" loading="lazy" alt="The Flimsi document list with folders, search bar, pinned items, and Private or Public badges"></div>
+    </div>
+
+    <div class="show wide flip">
+      <div class="text">
+        <h3>Share HTML safely, anonymously or signed in</h3>
+        <p>Public links render only that brief and its archive download — no workspace navigation, folder tree, or other briefs appear. Under the hood, HTML bundles execute in a null-origin sandbox served from signed <code>/raw/{ticket}/...</code> URLs that revoke the instant you switch back to private.</p>
+        <p><a href="docs/adr/0002-sandboxed-iframe-render-tickets.html">How sandbox isolation works →</a></p>
+      </div>
+      <div class="browser"><img src="screenshots/public-reader.svg" width="1440" height="900" loading="lazy" alt="Flimsi's distraction-free public reader showing a multi-file HTML report inside a sandboxed iframe alongside its download button"></div>
+    </div>
+
+    <div class="show">
+      <div class="text">
+        <h3>CLI, JSON API, and opt-in MCP</h3>
+        <p>Publish single Markdown files or multi-file HTML + CSS asset maps from the <code>flimsi</code> CLI, <code>PUT /api/v1/docs/{slug}</code>, or the streamable HTTP MCP server at <code>/mcp</code>. Tokens are scoped to <code>read</code> or <code>write</code> and audited per revision.</p>
+        <p><a href="docs/operations/api.html">JSON API</a> · <a href="docs/operations/mcp.html">MCP server</a></p>
+      </div>
+      <div class="term-shot"><img src="screenshots/publish-mcp.svg" width="1200" height="760" loading="lazy" alt="Terminal examples of flimsi publish and claude mcp add with read and write scoped MCP tools"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="install">
+  <div class="wrap">
+    <div class="head">
+      <h2>Install</h2>
+      <p>One non-root container and one volume. Put it behind your TLS reverse proxy (Caddy, Traefik, a Kubernetes Ingress or Gateway) and you're done.</p>
+    </div>
+    <div class="quick">
+      <div>
+        <h3>Docker Compose</h3>
+<pre><code>mkdir flimsi &amp;&amp; cd flimsi
+curl -fsSLO https://raw.githubusercontent.com/chinny-labs/flimsi/main/deploy/compose/compose.yaml
+openssl rand -base64 32 &gt; flimsi_key.txt
+docker compose up -d
+docker compose logs flimsi | grep setup_token</code></pre>
+        <p>Open <code>https://&lt;host&gt;/setup</code>, paste the <code>setup_token</code> from logs, and create the first admin user.</p>
+      </div>
+      <div>
+        <h3>Kubernetes (Helm)</h3>
+<pre><code>helm install flimsi oci://ghcr.io/chinny-labs/charts/flimsi --version 0.2.0 \
+  --namespace flimsi --create-namespace \
+  --set baseURL=https://flimsi.example.com \
+  --set mcp.enabled=true
+kubectl logs -n flimsi deploy/flimsi | grep setup_token</code></pre>
+        <p>Signed multi-arch images (<code>amd64</code>, <code>arm64</code>) with SPDX SBOM and Cosign provenance, <code>/healthz</code>, <code>/readyz</code>, and online <code>flimsi backup</code> snapshots.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head">
+      <h2>Documentation</h2>
+      <p>Running Flimsi, publishing bundles, connecting AI tools, and the design decisions behind it.</p>
+    </div>
+    <ul class="doc-grid">
+      <li><a href="docs/operations/install.html"><strong>Install</strong><span>Compose, Helm, configuration, and TLS proxies.</span></a></li>
+      <li><a href="docs/operations/publishing.html"><strong>Publishing &amp; visibility</strong><span>Bundles, CLI flags, entry detection, and private/public links.</span></a></li>
+      <li><a href="docs/operations/upgrade.html"><strong>Upgrade</strong><span>Rolling forward safely and startup migrations.</span></a></li>
+      <li><a href="docs/operations/backup-restore.html"><strong>Backup &amp; restore</strong><span>Online VACUUM INTO snapshots and password resets.</span></a></li>
+      <li><a href="docs/operations/api.html"><strong>JSON API</strong><span>Bearer tokens, endpoints, and multipart or JSON bundles.</span></a></li>
+      <li><a href="docs/operations/mcp.html"><strong>MCP server</strong><span>Connect Claude Code and AI assistants over /mcp.</span></a></li>
+      <li><a href="docs/operations/troubleshooting.html"><strong>Troubleshooting</strong><span>Cookies, bundle relative paths, and render tickets.</span></a></li>
+      <li><a href="docs/design/architecture.html"><strong>Architecture</strong><span>Layers, SQLite + FTS5 schema, and iframe isolation.</span></a></li>
+      <li><a href="docs/adr/index.html"><strong>Decisions</strong><span>Architecture decision records, one per choice.</span></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<!-- footer -->
+</body>
+</html>
