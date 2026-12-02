@@ -1,0 +1,157 @@
+{{define "doc.html"}}
+{{template "layout_head" .}}
+{{if .LoggedIn}}
+<div class="shell">
+  {{template "sidebar" .}}
+  <div class="main">
+    <header class="topbar">
+      <div class="pub-title">
+        <h1>{{.Doc.Title}}</h1>
+        {{if eq .Doc.Visibility "public"}}
+        <span class="badge badge-public">Public</span>
+        {{else}}
+        <span class="badge badge-private">Private</span>
+        {{end}}
+        <span class="badge badge-kind">{{.Doc.Kind}} · rev {{.Doc.CurrentRev}}</span>
+      </div>
+      <div class="row">
+        <form class="inline-form" method="post" action="/d/{{.Doc.Slug}}/visibility">
+          {{if eq .Doc.Visibility "public"}}
+          <input type="hidden" name="visibility" value="private">
+          <button class="btn btn-sm" type="submit">Make Private</button>
+          {{else}}
+          <input type="hidden" name="visibility" value="public">
+          <button class="btn btn-sm btn-primary" type="submit">Make Public</button>
+          {{end}}
+        </form>
+        {{if .RawEntryURL}}
+        <a class="btn btn-sm" href="{{.RawEntryURL}}" target="_blank" rel="noopener noreferrer">Open Fullscreen</a>
+        {{end}}
+        <a class="btn btn-sm" href="/d/{{.Doc.Slug}}/download">Download</a>
+      </div>
+    </header>
+{{else}}
+<div class="main">
+  <header class="pub-bar">
+    <div class="pub-title">
+      <span class="brand-mark">F</span>
+      <h1>{{.Doc.Title}}</h1>
+      <span class="badge badge-public">Public</span>
+    </div>
+    <div class="row">
+      {{if .RawEntryURL}}
+      <a class="btn btn-sm" href="{{.RawEntryURL}}" target="_blank" rel="noopener noreferrer">Open Fullscreen</a>
+      {{end}}
+      <a class="btn btn-sm" href="/d/{{.Doc.Slug}}/download">Download</a>
+      <a class="btn btn-sm" href="/login?next=/d/{{.Doc.Slug}}">Sign in</a>
+    </div>
+  </header>
+{{end}}
+
+  <main class="content">
+    {{if .Flash}}<div class="alert alert-ok">{{.Flash}}</div>{{end}}
+    {{if .Error}}<div class="alert alert-error">{{.Error}}</div>{{end}}
+
+    {{if eq .Doc.Kind "html"}}
+      <iframe class="doc-frame"
+              title="{{.Doc.Title}}"
+              sandbox="allow-scripts"
+              referrerpolicy="no-referrer"
+              src="{{.RawEntryURL}}"></iframe>
+    {{else}}
+      <div class="doc-layout {{if .TOC}}doc-layout-toc{{end}}">
+        <article class="md-sheet">
+          {{.RenderedMD}}
+        </article>
+        {{if .TOC}}
+        <aside class="toc-box">
+          <h4>Contents</h4>
+          <ul class="toc-list">
+            {{range .TOC}}
+            <li class="toc-l{{.Level}}"><a href="#{{.ID}}">{{.Text}}</a></li>
+            {{end}}
+          </ul>
+        </aside>
+        {{end}}
+      </div>
+    {{end}}
+
+    {{if .LoggedIn}}
+    <details class="panel">
+      <summary>Manage details, revisions ({{len .Revisions}}), and bundle files ({{len .Files}})</summary>
+      <div class="stack">
+        <form method="post" action="/d/{{.Doc.Slug}}/meta">
+          <div class="field">
+            <label for="meta_title">Title</label>
+            <input id="meta_title" name="title" type="text" value="{{.Doc.Title}}" required>
+          </div>
+          <div class="field">
+            <label for="meta_summary">Summary</label>
+            <input id="meta_summary" name="summary" type="text" value="{{.Doc.Summary}}">
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="meta_folder">Folder</label>
+              <select id="meta_folder" name="folder">
+                <option value="">Unfiled</option>
+                {{range .Folders}}
+                <option value="{{.Slug}}" {{if eq $.Doc.FolderSlug .Slug}}selected{{end}}>{{.Name}}</option>
+                {{end}}
+              </select>
+            </div>
+            <div class="field">
+              <label for="meta_visibility">Visibility</label>
+              <select id="meta_visibility" name="visibility">
+                <option value="private" {{if eq .Doc.Visibility "private"}}selected{{end}}>Private</option>
+                <option value="public" {{if eq .Doc.Visibility "public"}}selected{{end}}>Public</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="meta_pinned">Pinned</label>
+              <select id="meta_pinned" name="pinned">
+                <option value="false" {{if not .Doc.Pinned}}selected{{end}}>No</option>
+                <option value="true" {{if .Doc.Pinned}}selected{{end}}>Yes</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-sm" type="submit">Save metadata</button>
+        </form>
+
+        <form method="post" action="/upload" enctype="multipart/form-data">
+          <input type="hidden" name="slug" value="{{.Doc.Slug}}">
+          <input type="hidden" name="title" value="{{.Doc.Title}}">
+          <input type="hidden" name="folder" value="{{.Doc.FolderSlug}}">
+          <input type="hidden" name="visibility" value="{{.Doc.Visibility}}">
+          <div class="row">
+            <input type="file" name="file" accept=".md,.markdown,.html,.htm,.zip" required>
+            <button class="btn btn-sm" type="submit">Upload new revision</button>
+          </div>
+        </form>
+
+        <table class="simple">
+          <thead>
+            <tr><th>Bundle File</th><th>Type</th><th>Bytes</th></tr>
+          </thead>
+          <tbody>
+            {{range .Files}}
+            <tr><td><code>{{.RelPath}}</code></td><td>{{.ContentType}}</td><td>{{.SizeBytes}}</td></tr>
+            {{end}}
+          </tbody>
+        </table>
+
+        <form method="post" action="/d/{{.Doc.Slug}}/delete">
+          <button class="btn btn-danger btn-sm" type="submit">Delete document permanently</button>
+        </form>
+      </div>
+    </details>
+    {{end}}
+  </main>
+
+{{if .LoggedIn}}
+  </div>
+</div>
+{{else}}
+</div>
+{{end}}
+{{template "layout_foot" .}}
+{{end}}

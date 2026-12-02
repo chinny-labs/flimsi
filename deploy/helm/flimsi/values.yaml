@@ -1,0 +1,79 @@
+# Flimsi runs as a single container backed by SQLite on a ReadWriteOnce volume.
+replicaCount: 1
+
+image:
+  repository: ghcr.io/chinny-labs/flimsi
+  tag: "" # defaults to Chart.appVersion
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+timezone: UTC
+baseURL: ""
+trustedProxies: ""
+insecureCookies: false
+maxBundleMB: 25
+
+mcp:
+  enabled: false
+logFormat: json
+
+# FLIMSI_SECRET_KEY (32+ random bytes, base64). Leave empty to auto-generate and
+# preserve across Helm upgrades.
+secretKey:
+  value: ""
+  existingSecret: ""
+  existingSecretKey: secret-key
+
+persistence:
+  enabled: true
+  existingClaim: ""
+  storageClass: "" # block-backed (longhorn, local-path, etc.)
+  accessMode: ReadWriteOnce
+  size: 2Gi
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: flimsi.local
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+
+resources:
+  requests:
+    cpu: 10m
+    memory: 32Mi
+  limits:
+    memory: 256Mi
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 65532
+  runAsGroup: 65532
+  fsGroup: 65532
+  fsGroupChangePolicy: OnRootMismatch
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  readOnlyRootFilesystem: true
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop: [ALL]
+
+podAnnotations: {}
+podLabels: {}
+nodeSelector: {}
+tolerations: []
+affinity: {}
+extraEnv: []

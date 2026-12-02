@@ -1,0 +1,58 @@
+{{define "index.html"}}
+{{template "layout_head" .}}
+<div class="shell">
+  {{template "sidebar" .}}
+  <div class="main">
+    <header class="topbar">
+      <form class="search-form" method="get" action="/">
+        {{if .ActiveFolder}}<input type="hidden" name="folder" value="{{.ActiveFolder}}">{{end}}
+        {{if .ActiveVis}}<input type="hidden" name="visibility" value="{{.ActiveVis}}">{{end}}
+        <input type="search" name="q" value="{{.Query}}" placeholder="Search titles, summaries, and contents...">
+        <button class="btn" type="submit">Search</button>
+      </form>
+      <a class="btn btn-primary" href="/upload">+ Publish brief</a>
+    </header>
+
+    <main class="content">
+      {{if .Flash}}<div class="alert alert-ok">{{.Flash}}</div>{{end}}
+      <div class="spread">
+        <h2>{{.Heading}}</h2>
+        <span class="hint">{{len .Docs}} document(s)</span>
+      </div>
+
+      {{if .Docs}}
+      <div class="doc-list">
+        {{range .Docs}}
+        <article class="doc-item">
+          <div>
+            <h3><a href="/d/{{.Slug}}">{{.Title}}</a></h3>
+            {{if .Summary}}<p>{{.Summary}}</p>{{end}}
+            <div class="doc-meta">
+              <span>/d/{{.Slug}}</span>
+              <span>rev {{.CurrentRev}}</span>
+              {{if .FolderName}}<span>folder: {{.FolderName}}</span>{{end}}
+              <span>{{.UpdatedAt.Format "2006-01-02"}}</span>
+            </div>
+          </div>
+          <div class="row">
+            {{if .Pinned}}<span class="badge badge-pin">Pinned</span>{{end}}
+            <span class="badge badge-kind">{{.Kind}}</span>
+            {{if eq .Visibility "public"}}
+            <span class="badge badge-public">Public</span>
+            {{else}}
+            <span class="badge badge-private">Private</span>
+            {{end}}
+          </div>
+        </article>
+        {{end}}
+      </div>
+      {{else}}
+      <div class="card">
+        <p class="hint">No documents match this view yet. <a href="/upload">Publish your first Markdown or HTML brief</a>.</p>
+      </div>
+      {{end}}
+    </main>
+  </div>
+</div>
+{{template "layout_foot" .}}
+{{end}}

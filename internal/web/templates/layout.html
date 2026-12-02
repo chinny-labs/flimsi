@@ -1,0 +1,62 @@
+{{define "layout_head"}}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.PageTitle}} · Flimsi</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+{{end}}
+
+{{define "sidebar"}}
+<aside class="sidebar">
+  <a class="brand" href="/">
+    <span class="brand-mark">F</span>
+    <span>Flimsi</span>
+  </a>
+
+  <div class="nav-group">
+    <div class="nav-label">Workspace</div>
+    <a class="nav-link {{if eq .Nav "all"}}active{{end}}" href="/">All documents</a>
+    <a class="nav-link {{if eq .Nav "private"}}active{{end}}" href="/?visibility=private">Private only</a>
+    <a class="nav-link {{if eq .Nav "public"}}active{{end}}" href="/?visibility=public">Public only</a>
+    <a class="nav-link {{if eq .Nav "upload"}}active{{end}}" href="/upload">+ Publish brief</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-label">Folders</div>
+    {{range .Folders}}
+    <a class="nav-link {{if eq $.ActiveFolder .Slug}}active{{end}}" href="/?folder={{.Slug}}">
+      <span>{{.Name}}</span>
+      <span class="nav-count">{{.DocCount}}</span>
+    </a>
+    {{end}}
+    <a class="nav-link {{if eq .ActiveFolder "_unfiled"}}active{{end}}" href="/?folder=_unfiled">
+      <span>Unfiled</span>
+    </a>
+    <form class="folder-add" method="post" action="/folders">
+      <input type="text" name="name" placeholder="New folder..." required>
+      <button class="btn btn-sm" type="submit">+</button>
+    </form>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-label">Account</div>
+    <a class="nav-link {{if eq .Nav "settings"}}active{{end}}" href="/settings">Tokens &amp; Users</a>
+    <form method="post" action="/logout">
+      <button class="btn btn-sm" type="submit">Sign out ({{.User.Username}})</button>
+    </form>
+  </div>
+
+  <div class="sidebar-foot">
+    <span>Flimsi {{.Version}}</span>
+    <a href="{{.SourceURL}}" target="_blank" rel="noopener noreferrer">Source (AGPL-3.0)</a>
+  </div>
+</aside>
+{{end}}
+
+{{define "layout_foot"}}
+</body>
+</html>
+{{end}}

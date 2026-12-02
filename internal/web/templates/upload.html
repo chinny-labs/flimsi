@@ -1,0 +1,70 @@
+{{define "upload.html"}}
+{{template "layout_head" .}}
+<div class="shell">
+  {{template "sidebar" .}}
+  <div class="main">
+    <header class="topbar">
+      <h2>Publish a brief</h2>
+      <a class="btn" href="/">Back to workspace</a>
+    </header>
+    <main class="content content-narrow">
+      {{if .Error}}<div class="alert alert-error">{{.Error}}</div>{{end}}
+      <form class="card" method="post" action="/upload" enctype="multipart/form-data">
+        <div class="field">
+          <label for="title">Title</label>
+          <input id="title" name="title" type="text" value="{{.Title}}" placeholder="Sage Hill vs. Irvine Schools">
+        </div>
+        <div class="field">
+          <label for="slug">URL slug</label>
+          <input id="slug" name="slug" type="text" value="{{.Slug}}" placeholder="auto-generated from title or filename">
+          <div class="hint">Publishing to an existing slug creates a new revision.</div>
+        </div>
+        <div class="field">
+          <label for="summary">Summary</label>
+          <input id="summary" name="summary" type="text" value="{{.Summary}}" placeholder="Optional one-line description">
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="folder">Folder</label>
+            <select id="folder" name="folder">
+              <option value="">Unfiled</option>
+              {{range .Folders}}
+              <option value="{{.Slug}}" {{if eq $.Folder .Slug}}selected{{end}}>{{.Name}}</option>
+              {{end}}
+            </select>
+          </div>
+          <div class="field">
+            <label for="visibility">Visibility</label>
+            <select id="visibility" name="visibility">
+              <option value="private" {{if ne .Visibility "public"}}selected{{end}}>Private (login required)</option>
+              <option value="public" {{if eq .Visibility "public"}}selected{{end}}>Public (anyone with link)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="file">Upload file (.md, .html, or .zip bundle)</label>
+          <input id="file" name="file" type="file" accept=".md,.markdown,.html,.htm,.zip">
+          <div class="hint">For multi-file HTML reports (with CSS/images), upload a .zip archive.</div>
+        </div>
+        <div class="field">
+          <label for="entry_path">Entry file (optional, for .zip bundles)</label>
+          <input id="entry_path" name="entry_path" type="text" value="{{.EntryPath}}" placeholder="auto-detected (index.html or sole .html/.md)">
+        </div>
+        <div class="field">
+          <label for="content">Or paste Markdown / HTML directly</label>
+          <textarea id="content" name="content" class="code-input" placeholder="# Heading&#10;&#10;Paste Markdown or full HTML here if not uploading a file...">{{.Content}}</textarea>
+        </div>
+        <div class="field">
+          <label for="paste_kind">Paste format</label>
+          <select id="paste_kind" name="paste_kind">
+            <option value="markdown">Markdown</option>
+            <option value="html">HTML</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" type="submit">Publish brief</button>
+      </form>
+    </main>
+  </div>
+</div>
+{{template "layout_foot" .}}
+{{end}}

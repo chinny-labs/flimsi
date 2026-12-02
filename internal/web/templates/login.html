@@ -1,0 +1,25 @@
+{{define "login.html"}}
+{{template "layout_head" .}}
+<main class="auth-wrap">
+  <div class="card auth-card">
+    <div class="stack">
+      <h1>Sign in to Flimsi</h1>
+      <p class="hint">Private documents and workspace management require an account.</p>
+      {{if .Error}}<div class="alert alert-error">{{.Error}}</div>{{end}}
+      <form method="post" action="/login">
+        <input type="hidden" name="next" value="{{.Next}}">
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" required autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" required autocomplete="current-password">
+        </div>
+        <button class="btn btn-primary" type="submit">Sign in</button>
+      </form>
+    </div>
+  </div>
+</main>
+{{template "layout_foot" .}}
+{{end}}

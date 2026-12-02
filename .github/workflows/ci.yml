@@ -1,0 +1,69 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: gofmt
+        run: test -z "$(gofmt -l . | tee /dev/stderr)"
+      - name: go vet
+        run: go vet ./...
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: go test
+        run: go test -race ./...
+
+  helm:
+    needs: [lint, test]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+      - name: helm lint
+        run: helm lint deploy/helm/flimsi --strict
+      - name: chart refuses two replicas on SQLite
+        run: |
+          if helm template t deploy/helm/flimsi --set replicaCount=2 >/dev/null 2>&1; then
+            echo "replicaCount=2 with SQLite should fail" >&2; exit 1
+          fi
+          helm template t deploy/helm/flimsi >/dev/null
+
+  image:
+    needs: [lint, test]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: build image and smoke test
+        run: |
+          docker build -t flimsi:ci --build-arg COMMIT=${{ github.sha }} .
+          docker run -d --rm --name flimsi-ci -p 18080:8080 -e FLIMSI_INSECURE_COOKIES=true flimsi:ci
+          trap 'docker rm -f flimsi-ci >/dev/null 2>&1 || true' EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:18080/healthz >/dev/null; then break; fi
+            sleep 0.5
+          done
+          curl -fsS http://127.0.0.1:18080/healthz
+          curl -fsS http://127.0.0.1:18080/readyz
+          curl -fsS -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18080/setup | grep -q 200

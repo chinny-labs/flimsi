@@ -1,0 +1,32 @@
+{{define "setup.html"}}
+{{template "layout_head" .}}
+<main class="auth-wrap">
+  <div class="card auth-card">
+    <div class="stack">
+      <h1>Welcome to Flimsi</h1>
+      <p class="hint">First-run setup. Check your server logs for the one-time setup token.</p>
+      {{if .Error}}<div class="alert alert-error">{{.Error}}</div>{{end}}
+      <form method="post" action="/setup">
+        <div class="field">
+          <label for="setup_token">Setup token</label>
+          <input id="setup_token" name="setup_token" type="text" required autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="username">Admin username</label>
+          <input id="username" name="username" type="text" required placeholder="jeff">
+        </div>
+        <div class="field">
+          <label for="display_name">Display name</label>
+          <input id="display_name" name="display_name" type="text" placeholder="Jeff">
+        </div>
+        <div class="field">
+          <label for="password">Password (10+ characters)</label>
+          <input id="password" name="password" type="password" required minlength="10">
+        </div>
+        <button class="btn btn-primary" type="submit">Create admin account</button>
+      </form>
+    </div>
+  </div>
+</main>
+{{template "layout_foot" .}}
+{{end}}

@@ -1,0 +1,85 @@
+{{define "settings.html"}}
+{{template "layout_head" .}}
+<div class="shell">
+  {{template "sidebar" .}}
+  <div class="main">
+    <header class="topbar">
+      <h2>API Tokens &amp; Users</h2>
+      <a class="btn" href="/">Back to workspace</a>
+    </header>
+    <main class="content">
+      {{if .NewToken}}
+      <div class="alert alert-ok">
+        New API token (copy now — shown once): <code>{{.NewToken}}</code>
+      </div>
+      {{end}}
+      {{if .Flash}}<div class="alert alert-ok">{{.Flash}}</div>{{end}}
+      {{if .Error}}<div class="alert alert-error">{{.Error}}</div>{{end}}
+
+      <section class="card stack">
+        <h3>Create API Token (CLI, REST API &amp; MCP)</h3>
+        <form class="row" method="post" action="/settings/tokens">
+          <input type="text" name="name" placeholder="Token name (e.g. publisher-bot)" required>
+          <select name="scope">
+            <option value="write">write (publish + read)</option>
+            <option value="read">read only</option>
+          </select>
+          <button class="btn btn-primary" type="submit">Mint token</button>
+        </form>
+
+        {{if .Tokens}}
+        <table class="simple">
+          <thead>
+            <tr><th>Name</th><th>Prefix</th><th>Scope</th><th>Last Used</th><th></th></tr>
+          </thead>
+          <tbody>
+            {{range .Tokens}}
+            <tr>
+              <td>{{.Name}}</td>
+              <td><code>{{.TokenPrefix}}...</code></td>
+              <td>{{.Scope}}</td>
+              <td>{{if .LastUsedAt}}{{.LastUsedAt.Format "2006-01-02 15:04"}}{{else}}never{{end}}</td>
+              <td>
+                <form method="post" action="/settings/tokens/{{.ID}}/delete">
+                  <button class="btn btn-danger btn-sm" type="submit">Revoke</button>
+                </form>
+              </td>
+            </tr>
+            {{end}}
+          </tbody>
+        </table>
+        {{end}}
+      </section>
+
+      {{if .User.IsAdmin}}
+      <section class="card stack">
+        <h3>Workspace Users</h3>
+        <form method="post" action="/settings/users">
+          <div class="row">
+            <input type="text" name="username" placeholder="username" required>
+            <input type="text" name="display_name" placeholder="Display Name">
+            <input type="password" name="password" placeholder="Password (10+ chars)" minlength="10" required>
+            <button class="btn btn-primary" type="submit">Add user</button>
+          </div>
+        </form>
+        <table class="simple">
+          <thead>
+            <tr><th>Username</th><th>Display Name</th><th>Role</th></tr>
+          </thead>
+          <tbody>
+            {{range .Users}}
+            <tr>
+              <td><code>{{.Username}}</code></td>
+              <td>{{.DisplayName}}</td>
+              <td>{{if .IsAdmin}}Admin{{else}}Member{{end}}</td>
+            </tr>
+            {{end}}
+          </tbody>
+        </table>
+      </section>
+      {{end}}
+    </main>
+  </div>
+</div>
+{{template "layout_foot" .}}
+{{end}}
