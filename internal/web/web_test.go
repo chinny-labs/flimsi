@@ -63,8 +63,8 @@ func TestSetupUploadAndPrivatePublicIsolation(t *testing.T) {
 	// 1. Setup admin via token.
 	form := url.Values{
 		"setup_token":  {"one-time-setup-tok"},
-		"username":     {"jeff"},
-		"display_name": {"Jeff"},
+		"username":     {"alex"},
+		"display_name": {"Alex"},
 		"password":     {"super-secret-pass"},
 	}
 	req := httptest.NewRequest(http.MethodPost, "/setup", strings.NewReader(form.Encode()))
@@ -93,8 +93,8 @@ func TestSetupUploadAndPrivatePublicIsolation(t *testing.T) {
 
 	var mbuf bytes.Buffer
 	mw := multipart.NewWriter(&mbuf)
-	_ = mw.WriteField("title", "School Report")
-	_ = mw.WriteField("slug", "school-report")
+	_ = mw.WriteField("title", "Architecture Brief")
+	_ = mw.WriteField("slug", "arch-brief")
 	_ = mw.WriteField("visibility", "private")
 	fw, _ := mw.CreateFormFile("file", "report.zip")
 	_, _ = fw.Write(zbuf.Bytes())
@@ -111,8 +111,8 @@ func TestSetupUploadAndPrivatePublicIsolation(t *testing.T) {
 		t.Fatalf("expected 303 on upload, got %d: %s", rec.Code, rec.Body.String())
 	}
 
-	// 3. Anonymous GET /d/school-report redirects to login when private.
-	req = httptest.NewRequest(http.MethodGet, "/d/school-report", nil)
+	// 3. Anonymous GET /d/arch-brief redirects to login when private.
+	req = httptest.NewRequest(http.MethodGet, "/d/arch-brief", nil)
 	rec = httptest.NewRecorder()
 	h.ServeHTTP(rec, req)
 	if rec.Code != http.StatusSeeOther || !strings.HasPrefix(rec.Header().Get("Location"), "/login") {
@@ -121,7 +121,7 @@ func TestSetupUploadAndPrivatePublicIsolation(t *testing.T) {
 
 	// 4. Logged-in user flips doc to public.
 	visForm := url.Values{"visibility": {bundle.VisibilityPublic}}
-	req = httptest.NewRequest(http.MethodPost, "/d/school-report/visibility", strings.NewReader(visForm.Encode()))
+	req = httptest.NewRequest(http.MethodPost, "/d/arch-brief/visibility", strings.NewReader(visForm.Encode()))
 	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 	for _, c := range cookies {
 		req.AddCookie(c)
@@ -132,8 +132,8 @@ func TestSetupUploadAndPrivatePublicIsolation(t *testing.T) {
 		t.Fatalf("expected 303 on visibility flip, got %d", rec.Code)
 	}
 
-	// 5. Anonymous GET /d/school-report now returns 200 with sandboxed iframe (no allow-same-origin).
-	req = httptest.NewRequest(http.MethodGet, "/d/school-report", nil)
+	// 5. Anonymous GET /d/arch-brief now returns 200 with sandboxed iframe (no allow-same-origin).
+	req = httptest.NewRequest(http.MethodGet, "/d/arch-brief", nil)
 	rec = httptest.NewRecorder()
 	h.ServeHTTP(rec, req)
 	if rec.Code != http.StatusOK {
@@ -160,9 +160,9 @@ func TestSetupUploadAndPrivatePublicIsolation(t *testing.T) {
 		t.Fatalf("expected 200 css from raw ticket, got %d: %s", rec.Code, rec.Body.String())
 	}
 
-	// 6. Flip back to private -> anonymous /d/school-report redirects AND old public ticket is immediately 403!
+	// 6. Flip back to private -> anonymous /d/arch-brief redirects AND old public ticket is immediately 403!
 	visForm = url.Values{"visibility": {bundle.VisibilityPrivate}}
-	req = httptest.NewRequest(http.MethodPost, "/d/school-report/visibility", strings.NewReader(visForm.Encode()))
+	req = httptest.NewRequest(http.MethodPost, "/d/arch-brief/visibility", strings.NewReader(visForm.Encode()))
 	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 	for _, c := range cookies {
 		req.AddCookie(c)

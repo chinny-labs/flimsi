@@ -19,7 +19,7 @@ func TestPublishAndVisibilityRevokesRenderTicket(t *testing.T) {
 	defer st.Close()
 
 	svc := New(st, nil, []byte("0123456789abcdef0123456789abcdef"))
-	admin, err := svc.SetupAdmin(ctx, "jeff", "Jeff", "super-secret-pass")
+	admin, err := svc.SetupAdmin(ctx, "alex", "Alex", "super-secret-pass")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -34,8 +34,8 @@ func TestPublishAndVisibilityRevokesRenderTicket(t *testing.T) {
 
 	// Default visibility is private.
 	doc, err := svc.PublishDoc(ctx, admin, PublishInput{
-		Slug:   "school-brief",
-		Title:  "School Brief",
+		Slug:   "arch-brief",
+		Title:  "Architecture Brief",
 		Parsed: parsed,
 	})
 	if err != nil {
