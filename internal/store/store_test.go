@@ -21,8 +21,8 @@ func TestStoreDocsFTSRevisionsAndBackup(t *testing.T) {
 	now := time.Now().UTC().Truncate(time.Second)
 	u := User{
 		ID:           "u1",
-		Username:     "jeff",
-		DisplayName:  "Jeff",
+		Username:     "alex",
+		DisplayName:  "Alex",
 		PasswordHash: "hash",
 		IsAdmin:      true,
 		CreatedAt:    now,
@@ -31,13 +31,13 @@ func TestStoreDocsFTSRevisionsAndBackup(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	f := Folder{ID: "f1", Slug: "family", Name: "Family", CreatedAt: now}
+	f := Folder{ID: "f1", Slug: "engineering", Name: "Engineering", CreatedAt: now}
 	if err := st.CreateFolder(ctx, f); err != nil {
 		t.Fatal(err)
 	}
 
 	parsed1, err := bundle.ParseFiles(map[string][]byte{
-		"report.html": []byte("<html><body><h1>Sage Hill vs Rancho</h1><p>Tuition analysis</p></body></html>"),
+		"report.html": []byte("<html><body><h1>Q4 Architecture Brief</h1><p>Latency analysis</p></body></html>"),
 		"tokens.css":  []byte(":root{--fg:#fff;}"),
 	}, "", bundle.DefaultMaxBytes)
 	if err != nil {
@@ -47,9 +47,9 @@ func TestStoreDocsFTSRevisionsAndBackup(t *testing.T) {
 	doc, err := st.UpsertDoc(ctx, UpsertDocParams{
 		DocID:      "d1",
 		RevID:      "r1",
-		Slug:       "school-report",
-		Title:      "School Report",
-		Summary:    "Four kids analysis",
+		Slug:       "arch-brief",
+		Title:      "Architecture Brief",
+		Summary:    "Quarterly system overview",
 		FolderID:   f.ID,
 		Visibility: bundle.VisibilityPrivate,
 		UserID:     u.ID,
@@ -73,8 +73,8 @@ func TestStoreDocsFTSRevisionsAndBackup(t *testing.T) {
 	doc, err = st.UpsertDoc(ctx, UpsertDocParams{
 		DocID:      "d1-ignored",
 		RevID:      "r2",
-		Slug:       "school-report",
-		Title:      "School Report v2",
+		Slug:       "arch-brief",
+		Title:      "Architecture Brief v2",
 		Summary:    "Updated summary",
 		FolderID:   f.ID,
 		Visibility: bundle.VisibilityPublic,
@@ -91,7 +91,7 @@ func TestStoreDocsFTSRevisionsAndBackup(t *testing.T) {
 
 	// Search FTS5.
 	hits, err := st.ListDocs(ctx, ListDocsFilter{Query: "Cutoff"})
-	if err != nil || len(hits) != 1 || hits[0].Slug != "school-report" {
+	if err != nil || len(hits) != 1 || hits[0].Slug != "arch-brief" {
 		t.Fatalf("expected 1 FTS hit, got %+v err=%v", hits, err)
 	}
 
@@ -111,7 +111,7 @@ func TestStoreDocsFTSRevisionsAndBackup(t *testing.T) {
 		t.Fatalf("open backup failed: %v", err)
 	}
 	defer st2.Close()
-	gotDoc, err := st2.DocBySlug(ctx, "school-report")
+	gotDoc, err := st2.DocBySlug(ctx, "arch-brief")
 	if err != nil || gotDoc.CurrentRev != 2 {
 		t.Fatalf("backup missing doc: %+v err=%v", gotDoc, err)
 	}

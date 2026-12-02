@@ -9,7 +9,7 @@ import (
 )
 
 func TestSlugAndCleanRelPath(t *testing.T) {
-	if got := Slugify("Sage Hill vs. Irvine Report.html"); got != "sage-hill-vs-irvine-report" {
+	if got := Slugify("Q4 Architecture Brief.html"); got != "q4-architecture-brief" {
 		t.Fatalf("unexpected slug: %q", got)
 	}
 	if err := ValidateSlug("bad slug!"); err == nil {
@@ -29,10 +29,10 @@ func TestParseZipAutoDetectsSoleHTMLWithAssets(t *testing.T) {
 	var buf bytes.Buffer
 	zw := zip.NewWriter(&buf)
 	files := map[string]string{
-		"__MACOSX/._ignore":               "junk",
-		"sage-hill-vs-irvine-report.html": "<html><head><link rel='stylesheet' href='tokens.css'></head><body><h1>School Choice</h1><style>.x{}</style></body></html>",
-		"tokens.css":                      ":root{--fg:#fff;}",
-		"components.css":                  ".card{padding:8px;}",
+		"__MACOSX/._ignore":       "junk",
+		"architecture-brief.html": "<html><head><link rel='stylesheet' href='tokens.css'></head><body><h1>Architecture Brief</h1><style>.x{}</style></body></html>",
+		"tokens.css":              ":root{--fg:#fff;}",
+		"components.css":          ".card{padding:8px;}",
 	}
 	for name, body := range files {
 		w, err := zw.Create(name)
@@ -51,13 +51,13 @@ func TestParseZipAutoDetectsSoleHTMLWithAssets(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ParseZip failed: %v", err)
 	}
-	if p.Kind != KindHTML || p.EntryPath != "sage-hill-vs-irvine-report.html" {
+	if p.Kind != KindHTML || p.EntryPath != "architecture-brief.html" {
 		t.Fatalf("unexpected entry: kind=%s entry=%s", p.Kind, p.EntryPath)
 	}
 	if len(p.Files) != 3 {
 		t.Fatalf("expected 3 files (skipping __MACOSX), got %d", len(p.Files))
 	}
-	if !strings.Contains(p.BodyText, "School Choice") || strings.Contains(p.BodyText, ".x{}") {
+	if !strings.Contains(p.BodyText, "Architecture Brief") || strings.Contains(p.BodyText, ".x{}") {
 		t.Fatalf("unexpected extracted text: %q", p.BodyText)
 	}
 }

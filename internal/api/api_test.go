@@ -24,7 +24,7 @@ func TestAPIAuthScopesAndPublish(t *testing.T) {
 	defer st.Close()
 
 	svc := service.New(st, nil, []byte("0123456789abcdef0123456789abcdef"))
-	admin, err := svc.SetupAdmin(ctx, "jeff", "Jeff", "super-secret-pass")
+	admin, err := svc.SetupAdmin(ctx, "alex", "Alex", "super-secret-pass")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -60,8 +60,8 @@ func TestAPIAuthScopesAndPublish(t *testing.T) {
 	}
 
 	// Write token publishes multi-file HTML bundle.
-	bundlePayload := `{"title":"School Report","visibility":"private","files":{"report.html":"<html><body>OK</body></html>","tokens.css":":root{}"}}`
-	req = httptest.NewRequest(http.MethodPut, "/api/v1/docs/school-report", bytes.NewBufferString(bundlePayload))
+	bundlePayload := `{"title":"Architecture Brief","visibility":"private","files":{"report.html":"<html><body>OK</body></html>","tokens.css":":root{}"}}`
+	req = httptest.NewRequest(http.MethodPut, "/api/v1/docs/arch-brief", bytes.NewBufferString(bundlePayload))
 	req.Header.Set("Authorization", "Bearer "+writeTok)
 	req.Header.Set("Content-Type", "application/json")
 	rec = httptest.NewRecorder()
@@ -73,7 +73,7 @@ func TestAPIAuthScopesAndPublish(t *testing.T) {
 	if err := json.NewDecoder(rec.Body).Decode(&dto); err != nil {
 		t.Fatal(err)
 	}
-	if dto.EntryPath != "report.html" || dto.Visibility != "private" || dto.URL != "https://flimsi.example.com/d/school-report" {
+	if dto.EntryPath != "report.html" || dto.Visibility != "private" || dto.URL != "https://flimsi.example.com/d/arch-brief" {
 		t.Fatalf("unexpected dto: %+v", dto)
 	}
 
