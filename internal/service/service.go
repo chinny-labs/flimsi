@@ -166,6 +166,31 @@ func (s *Service) ListUsers(ctx context.Context) ([]store.User, error) {
 	return s.st.ListUsers(ctx)
 }
 
+func (s *Service) SetUserAdmin(ctx context.Context, actor store.User, targetUserID string, isAdmin bool) error {
+	if !actor.IsAdmin {
+		return ErrForbidden
+	}
+	err := s.st.SetUserAdmin(ctx, targetUserID, isAdmin)
+	if errors.Is(err, store.ErrLastAdmin) {
+		return &UserError{Field: "role", Msg: "cannot demote the last admin"}
+	}
+	return err
+}
+
+func (s *Service) DeleteUser(ctx context.Context, actor store.User, targetUserID string) error {
+	if !actor.IsAdmin {
+		return ErrForbidden
+	}
+	if actor.ID == targetUserID {
+		return &UserError{Field: "user", Msg: "cannot delete your own signed-in account"}
+	}
+	err := s.st.DeleteUser(ctx, targetUserID, actor.ID)
+	if errors.Is(err, store.ErrLastAdmin) {
+		return &UserError{Field: "user", Msg: "cannot delete the last admin"}
+	}
+	return err
+}
+
 func (s *Service) CreateSession(ctx context.Context, userID string) (string, error) {
 	raw := auth.NewToken()
 	now := s.now()

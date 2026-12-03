@@ -68,14 +68,38 @@
         </form>
         <table class="simple">
           <thead>
-            <tr><th>Username</th><th>Display Name</th><th>Role</th></tr>
+            <tr><th>Username</th><th>Display Name</th><th>Role</th><th>Actions</th></tr>
           </thead>
           <tbody>
             {{range .Users}}
             <tr>
-              <td><code>{{.Username}}</code></td>
+              <td><code>{{.Username}}</code>{{if eq .ID $.User.ID}} <span class="hint">(you)</span>{{end}}</td>
               <td>{{.DisplayName}}</td>
-              <td>{{if .IsAdmin}}Admin{{else}}Member{{end}}</td>
+              <td>
+                {{if .IsAdmin}}
+                <span class="badge badge-pin">Admin</span>
+                {{else}}
+                <span class="badge badge-kind">Member</span>
+                {{end}}
+              </td>
+              <td>
+                <div class="row">
+                  <form class="inline-form" method="post" action="/settings/users/{{.ID}}/role">
+                    {{if .IsAdmin}}
+                    <input type="hidden" name="role" value="member">
+                    <button class="btn btn-sm" type="submit">Demote to member</button>
+                    {{else}}
+                    <input type="hidden" name="role" value="admin">
+                    <button class="btn btn-sm" type="submit">Promote to admin</button>
+                    {{end}}
+                  </form>
+                  {{if ne .ID $.User.ID}}
+                  <form class="inline-form" method="post" action="/settings/users/{{.ID}}/delete">
+                    <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+                  </form>
+                  {{end}}
+                </div>
+              </td>
             </tr>
             {{end}}
           </tbody>
