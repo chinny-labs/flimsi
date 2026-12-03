@@ -101,6 +101,8 @@ func (s *Server) Handler(apiHandler, mcpHandler http.Handler) http.Handler {
 	webMux.HandleFunc("POST /settings/tokens", s.withShellCSP(s.requireUser(s.handleCreateToken)))
 	webMux.HandleFunc("POST /settings/tokens/{id}/delete", s.withShellCSP(s.requireUser(s.handleDeleteToken)))
 	webMux.HandleFunc("POST /settings/users", s.withShellCSP(s.requireUser(s.handleCreateUser)))
+	webMux.HandleFunc("POST /settings/users/{id}/role", s.withShellCSP(s.requireUser(s.handleUpdateUserRole)))
+	webMux.HandleFunc("POST /settings/users/{id}/delete", s.withShellCSP(s.requireUser(s.handleDeleteUser)))
 
 	webMux.HandleFunc("GET /d/{slug}", s.withShellCSP(s.handleDocGet))
 	webMux.HandleFunc("POST /d/{slug}/visibility", s.withShellCSP(s.requireUser(s.handleDocVisibility)))
@@ -791,6 +793,38 @@ func (s *Server) handleCreateUser(w http.ResponseWriter, r *http.Request, u stor
 		return
 	}
 	http.Redirect(w, r, "/settings?flash=User+created", http.StatusSeeOther)
+}
+
+func (s *Server) handleUpdateUserRole(w http.ResponseWriter, r *http.Request, u store.User) {
+	role := strings.ToLower(strings.TrimSpace(r.FormValue("role")))
+	if role != "member" && role != "admin" {
+		s.renderSettings(w, r, u, "", "", "role must be member or admin", http.StatusUnprocessableEntity)
+		return
+	}
+	if err := s.svc.SetUserAdmin(r.Context(), u, r.PathValue("id"), role == "admin"); err != nil {
+		s.handleUserAdminErr(w, r, u, err)
+		return
+	}
+	http.Redirect(w, r, "/settings?flash=User+role+updated", http.StatusSeeOther)
+}
+
+func (s *Server) handleDeleteUser(w http.ResponseWriter, r *http.Request, u store.User) {
+	if err := s.svc.DeleteUser(r.Context(), u, r.PathValue("id")); err != nil {
+		s.handleUserAdminErr(w, r, u, err)
+		return
+	}
+	http.Redirect(w, r, "/settings?flash=User+deleted", http.StatusSeeOther)
+}
+
+func (s *Server) handleUserAdminErr(w http.ResponseWriter, r *http.Request, u store.User, err error) {
+	switch {
+	case errors.Is(err, service.ErrForbidden):
+		http.Error(w, "forbidden", http.StatusForbidden)
+	case errors.Is(err, service.ErrNotFound):
+		s.renderSettings(w, r, u, "", "", "user not found", http.StatusNotFound)
+	default:
+		s.renderSettings(w, r, u, "", "", err.Error(), http.StatusUnprocessableEntity)
+	}
 }
 
 func (s *Server) render(w http.ResponseWriter, status int, name string, data any) {

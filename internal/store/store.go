@@ -23,8 +23,9 @@ import (
 var migrationFS embed.FS
 
 var (
-	ErrNotFound = errors.New("not found")
-	ErrConflict = errors.New("already exists")
+	ErrNotFound  = errors.New("not found")
+	ErrConflict  = errors.New("already exists")
+	ErrLastAdmin = errors.New("cannot modify the last admin")
 )
 
 type User struct {
@@ -286,6 +287,73 @@ func (s *Store) UpdateUserPassword(ctx context.Context, userID, hash string) err
 		return err
 	}
 	return checkAffected(res)
+}
+
+func (s *Store) SetUserAdmin(ctx context.Context, userID string, isAdmin bool) error {
+	tx, err := s.db.BeginTx(ctx, nil)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = tx.Rollback() }()
+
+	var curAdmin int
+	err = tx.QueryRowContext(ctx, `SELECT is_admin FROM users WHERE id = ?`, userID).Scan(&curAdmin)
+	if errors.Is(err, sql.ErrNoRows) {
+		return ErrNotFound
+	}
+	if err != nil {
+		return err
+	}
+	if curAdmin == 1 && !isAdmin {
+		var adminCount int
+		if err := tx.QueryRowContext(ctx, `SELECT COUNT(*) FROM users WHERE is_admin = 1`).Scan(&adminCount); err != nil {
+			return err
+		}
+		if adminCount <= 1 {
+			return ErrLastAdmin
+		}
+	}
+	if _, err := tx.ExecContext(ctx, `UPDATE users SET is_admin = ? WHERE id = ?`, boolInt(isAdmin), userID); err != nil {
+		return err
+	}
+	return tx.Commit()
+}
+
+func (s *Store) DeleteUser(ctx context.Context, userID, reassignToUserID string) error {
+	tx, err := s.db.BeginTx(ctx, nil)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = tx.Rollback() }()
+
+	var curAdmin int
+	err = tx.QueryRowContext(ctx, `SELECT is_admin FROM users WHERE id = ?`, userID).Scan(&curAdmin)
+	if errors.Is(err, sql.ErrNoRows) {
+		return ErrNotFound
+	}
+	if err != nil {
+		return err
+	}
+	if curAdmin == 1 {
+		var adminCount int
+		if err := tx.QueryRowContext(ctx, `SELECT COUNT(*) FROM users WHERE is_admin = 1`).Scan(&adminCount); err != nil {
+			return err
+		}
+		if adminCount <= 1 {
+			return ErrLastAdmin
+		}
+	}
+	// Preserve documents and revisions by transferring authorship before removing the user row.
+	if _, err := tx.ExecContext(ctx, `UPDATE docs SET created_by = ? WHERE created_by = ?`, reassignToUserID, userID); err != nil {
+		return err
+	}
+	if _, err := tx.ExecContext(ctx, `UPDATE doc_revisions SET created_by = ? WHERE created_by = ?`, reassignToUserID, userID); err != nil {
+		return err
+	}
+	if _, err := tx.ExecContext(ctx, `DELETE FROM users WHERE id = ?`, userID); err != nil {
+		return err
+	}
+	return tx.Commit()
 }
 
 func (s *Store) CreateSession(ctx context.Context, sess Session) error {
