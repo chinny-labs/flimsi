@@ -177,3 +177,135 @@ func TestSetupUploadAndPrivatePublicIsolation(t *testing.T) {
 		t.Fatalf("expected 403 for revoked public ticket, got %d", rec.Code)
 	}
 }
+
+func TestAdminCanCreateMemberAndAdminUsers(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "flimsi.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	svc := service.New(st, nil, []byte("0123456789abcdef0123456789abcdef"))
+	srv, err := NewServer(svc, Options{
+		SetupToken:      "setup-tok",
+		InsecureCookies: true,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	h := srv.Handler(nil, nil)
+
+	postForm := func(path string, form url.Values, cookies []*http.Cookie) *httptest.ResponseRecorder {
+		req := httptest.NewRequest(http.MethodPost, path, strings.NewReader(form.Encode()))
+		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		for _, c := range cookies {
+			req.AddCookie(c)
+		}
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, req)
+		return rec
+	}
+
+	// 1. Setup initial admin (alex).
+	rec := postForm("/setup", url.Values{
+		"setup_token":  {"setup-tok"},
+		"username":     {"alex"},
+		"display_name": {"Alex"},
+		"password":     {"super-secret-pass"},
+	}, nil)
+	if rec.Code != http.StatusSeeOther {
+		t.Fatalf("setup failed: %d", rec.Code)
+	}
+	adminCookies := rec.Result().Cookies()
+
+	// 2. Reject invalid role value.
+	rec = postForm("/settings/users", url.Values{
+		"username":     {"badrole"},
+		"display_name": {"Bad Role"},
+		"password":     {"member-secret-pass"},
+		"role":         {"owner"},
+	}, adminCookies)
+	if rec.Code != http.StatusUnprocessableEntity {
+		t.Fatalf("expected 422 for invalid role, got %d", rec.Code)
+	}
+
+	// 3. Create a Member (sam) and verify Sam cannot create users or see Workspace Users.
+	rec = postForm("/settings/users", url.Values{
+		"username":     {"sam"},
+		"display_name": {"Sam"},
+		"password":     {"member-secret-pass"},
+		"role":         {"member"},
+	}, adminCookies)
+	if rec.Code != http.StatusSeeOther {
+		t.Fatalf("expected 303 creating member, got %d: %s", rec.Code, rec.Body.String())
+	}
+
+	rec = postForm("/login", url.Values{
+		"username": {"sam"},
+		"password": {"member-secret-pass"},
+	}, nil)
+	if rec.Code != http.StatusSeeOther {
+		t.Fatalf("sam login failed: %d", rec.Code)
+	}
+	samCookies := rec.Result().Cookies()
+
+	getReq := httptest.NewRequest(http.MethodGet, "/settings", nil)
+	for _, c := range samCookies {
+		getReq.AddCookie(c)
+	}
+	getRec := httptest.NewRecorder()
+	h.ServeHTTP(getRec, getReq)
+	if strings.Contains(getRec.Body.String(), "Workspace Users") {
+		t.Fatal("member should not see Workspace Users section")
+	}
+
+	rec = postForm("/settings/users", url.Values{
+		"username": {"sneaky"},
+		"password": {"sneaky-secret-pass"},
+		"role":     {"admin"},
+	}, samCookies)
+	if rec.Code != http.StatusForbidden {
+		t.Fatalf("expected 403 when member posts to /settings/users, got %d", rec.Code)
+	}
+
+	// 4. Create a second Admin (taylor) with role=admin and verify Taylor has full admin privileges.
+	rec = postForm("/settings/users", url.Values{
+		"username":     {"taylor"},
+		"display_name": {"Taylor"},
+		"password":     {"taylor-secret-pass"},
+		"role":         {"admin"},
+	}, adminCookies)
+	if rec.Code != http.StatusSeeOther {
+		t.Fatalf("expected 303 creating admin, got %d: %s", rec.Code, rec.Body.String())
+	}
+
+	rec = postForm("/login", url.Values{
+		"username": {"taylor"},
+		"password": {"taylor-secret-pass"},
+	}, nil)
+	if rec.Code != http.StatusSeeOther {
+		t.Fatalf("taylor login failed: %d", rec.Code)
+	}
+	taylorCookies := rec.Result().Cookies()
+
+	getReq = httptest.NewRequest(http.MethodGet, "/settings", nil)
+	for _, c := range taylorCookies {
+		getReq.AddCookie(c)
+	}
+	getRec = httptest.NewRecorder()
+	h.ServeHTTP(getRec, getReq)
+	if !strings.Contains(getRec.Body.String(), "Workspace Users") {
+		t.Fatal("granted admin should see Workspace Users section")
+	}
+
+	rec = postForm("/settings/users", url.Values{
+		"username":     {"jordan"},
+		"display_name": {"Jordan"},
+		"password":     {"jordan-secret-pass"},
+		"role":         {"member"},
+	}, taylorCookies)
+	if rec.Code != http.StatusSeeOther {
+		t.Fatalf("expected granted admin to create user (303), got %d: %s", rec.Code, rec.Body.String())
+	}
+}

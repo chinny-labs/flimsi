@@ -176,6 +176,9 @@ code, pre { font-family: var(--font-mono); font-size: 0.9em; }
 
 /* --- Controls, Buttons & Badges ------------------------------------------- */
 .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.row > input,
+.row > select,
+.row > .field { flex: 1 1 170px; width: auto; }
 .spread { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .stack { display: flex; flex-direction: column; gap: 12px; }
 
