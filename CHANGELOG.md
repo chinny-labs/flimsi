@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/chinny-labs/flimsi/compare/v0.2.0...v0.3.0) (2026-12-03)
+
+
+### Features
+
+* allow admins to grant Admin role when creating users ([#4](https://github.com/chinny-labs/flimsi/issues/4)) ([9c896c0](https://github.com/chinny-labs/flimsi/commit/9c896c0a27b5ea49949eab55fd9f6881ca1e2ce3))
+
 ## [0.2.0](https://github.com/chinny-labs/flimsi/compare/v0.1.0...v0.2.0) (2026-12-02)
 
 
