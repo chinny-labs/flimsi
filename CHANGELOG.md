@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/chinny-labs/flimsi/compare/v0.3.0...v0.4.0) (2026-12-03)
+
+
+### Features
+
+* allow admins to promote, demote, and delete users ([#6](https://github.com/chinny-labs/flimsi/issues/6)) ([0f6239d](https://github.com/chinny-labs/flimsi/commit/0f6239d3747afd465c8d039f3448a2f38045273a))
+
 ## [0.3.0](https://github.com/chinny-labs/flimsi/compare/v0.2.0...v0.3.0) (2026-12-03)
 
 
