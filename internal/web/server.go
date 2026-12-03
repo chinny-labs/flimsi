@@ -775,7 +775,17 @@ func (s *Server) handleDeleteToken(w http.ResponseWriter, r *http.Request, u sto
 }
 
 func (s *Server) handleCreateUser(w http.ResponseWriter, r *http.Request, u store.User) {
-	_, err := s.svc.CreateUser(r.Context(), u, r.FormValue("username"), r.FormValue("display_name"), r.FormValue("password"), false)
+	role := strings.ToLower(strings.TrimSpace(r.FormValue("role")))
+	if role != "" && role != "member" && role != "admin" {
+		s.renderSettings(w, r, u, "", "", "role must be member or admin", http.StatusUnprocessableEntity)
+		return
+	}
+	isAdmin := role == "admin"
+	_, err := s.svc.CreateUser(r.Context(), u, r.FormValue("username"), r.FormValue("display_name"), r.FormValue("password"), isAdmin)
+	if errors.Is(err, service.ErrForbidden) {
+		http.Error(w, "forbidden", http.StatusForbidden)
+		return
+	}
 	if err != nil {
 		s.renderSettings(w, r, u, "", "", err.Error(), http.StatusUnprocessableEntity)
 		return
